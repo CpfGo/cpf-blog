@@ -3,7 +3,7 @@
 > 最后更新：2026-12-03
 >
 > 技术栈：Astro 7 + AstroPaper 主题 + Tailwind CSS 4 + Pagefind 搜索 + Giscus 评论
-> 部署：Cloudflare Pages（自定义域名）
+> 部署：Cloudflare Workers（静态资源）+ 自定义域名
 > 本地目录：`D:\cpfbutoutu`
 
 状态说明：`✅ 已完成` / `🟡 进行中` / `⬜ 未开始`
@@ -100,7 +100,7 @@
 1. **博客真实信息**：标题、署名、邮箱、GitHub（CpfGo）、域名均已配置
 2. **GitHub 仓库**：`CpfGo/cpf-blog` 已创建、public、已开启 Discussions，代码已推送
 3. **Cloudflare 账号**：已确认绑定 GitHub（CpfGo / 1016417753@qq.com），Pages 免费计划即可
-4. **域名**：`cpfbutoutu.cn` 已注册，当前 NS 为 DNSPod（oleander/bernie.dnspod.net），绑定 Cloudflare Pages 前需迁移 NS 或改用 CNAME 接入
+4. **域名**：`cpfbutoutu.cn` 已注册，当前 NS 为 DNSPod（oleander/bernie.dnspod.net），绑定 Cloudflare Workers 自定义域名前需迁移 NS 或改用 CNAME 接入
 5. **Giscus 参数**：已填入 `CpfGo/cpf-blog` 的 `Announcements` 分类，评论区可正常加载
 
 ## 继续开发时的入口

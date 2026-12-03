@@ -1,6 +1,6 @@
 # cpfbutoutu的博客
 
-个人博客，基于 [Astro](https://astro.build/) 与 [AstroPaper](https://github.com/satnaing/astro-paper) 主题，部署在 [Cloudflare Pages](https://pages.cloudflare.com/)。
+个人博客，基于 [Astro](https://astro.build/) 与 [AstroPaper](https://github.com/satnaing/astro-paper) 主题，部署在 [Cloudflare Workers](https://workers.cloudflare.com/)（静态资源模式）。
 
 ## 特性
 
@@ -55,15 +55,19 @@ description: 一句话摘要
 pubDatetime: 2026-01-01T10:00:00+08:00   # 发布时间
 # modDatetime: 2026-01-02T10:00:00+08:00 # 更新时间（可选）
 # featured: true                          # 首页置顶（可选）
-# draft: true                             # 草稿，不会出现在生产构建中（可选）
+# draft: true                             # 草稿：本地和线上都不构建（可选）
 tags:
   - 标签
 ---
 ```
 
-3. `npm run dev` 本地预览，确认无误后提交并推送，Cloudflare Pages 会自动发布。
+3. `npm run dev` 本地预览，确认无误后提交并推送，Cloudflare 会自动构建并发布（约 2 分钟）。
 
-文章文件支持放在子目录中（URL 会带上目录名）。以 `_` 开头的**文件**会被构建忽略（目录不会），适合存放模板；草稿请用 frontmatter 里的 `draft: true`，否则仍会被发布。
+文章文件支持放在子目录中（URL 会带上目录名）。以 `_` 开头的**文件**会被构建忽略（目录不会），适合存放模板。
+
+关于草稿：`draft: true` 的文章本地和线上都不会构建。想在本地预览还没到发布时间的文章，保持 `draft: false`，把 `pubDatetime` 设为未来时间——`npm run dev` 会显示，生产构建会等到该日期当天才发布。
+
+标签不需要单独注册：在任意文章的 `tags` 里写一个新名字，构建时会自动生成 `/tags/<标签>/` 页面并加入 `/tags/` 索引。删掉所有文章里的该标签后，对应标签页也会消失。
 
 ### 图片
 

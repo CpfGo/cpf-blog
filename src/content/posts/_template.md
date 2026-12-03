@@ -4,7 +4,7 @@ description: 一句话摘要，会显示在列表页和搜索结果里。
 pubDatetime: 2026-01-01T10:00:00+08:00
 # modDatetime: 2026-01-02T10:00:00+08:00
 # featured: true
-# draft: true
+# draft: true   # 草稿：本地和线上都不构建
 tags:
   - 标签
 ---
