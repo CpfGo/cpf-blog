@@ -19,7 +19,7 @@
 | 2 | 品牌与中文适配 | ✅ 已完成 |
 | 3 | 内容与页面结构 | ✅ 已完成 |
 | 4 | 功能补齐与验收 | 🟡 进行中（评论已配置，待上线实测） |
-| 5 | 部署 Cloudflare Pages + 域名 | 🟡 进行中（代码已推送，待 Cloudflare 连接） |
+| 5 | 部署 Cloudflare（Workers 静态资源）+ 域名 | 🟡 进行中（Worker 已创建，修复部署配置后重试） |
 | 6 | 写作流程与维护文档 | ✅ 已完成（见 README.md） |
 
 ---
@@ -72,15 +72,17 @@
 - [x] 移动端 390px 模拟实测：正文宽 358px，无横向溢出
 - [ ] Lighthouse 评分（上线后可选复查）
 
-## 阶段 5：部署 Cloudflare Pages 🟡
+## 阶段 5：部署 Cloudflare（Workers 静态资源）🟡
 
 - [x] 推送到 GitHub 仓库：https://github.com/CpfGo/cpf-blog
-- [ ] Cloudflare Pages 连接仓库
-  - Framework preset：`Astro`
+- [x] 在 Cloudflare 创建 Worker 项目 `cpf-blog` 并连接 GitHub 仓库
+- [x] 添加 `wrangler.jsonc`，声明 `assets.directory: ./dist`（静态资源模式）
+- [ ] 首次部署失败原因已定位：缺少 wrangler 配置时自动执行 `astro add cloudflare`，SSR 打包 sharp 失败；补配置后重试
+- [ ] Cloudflare 构建配置确认
   - Build command：`npm run build`
-  - Output directory：`dist`
-  - 环境变量：`NODE_VERSION=22.23.4`（固定到 engines 下限）
-- [ ] 把 `cpfbutoutu.cn` 的 NS 从 DNSPod 改为 Cloudflare（推荐），或在 DNSPod 为 `www` 加 CNAME 指向 `<项目名>.pages.dev`
+  - Deploy command：`npx wrangler deploy`
+  - 环境变量：`NODE_VERSION=22.23.4`（不要设 `NODE_ENV=production`）
+- [ ] 把 `cpfbutoutu.cn` 的 NS 从 DNSPod 改为 Cloudflare（推荐），或在 DNSPod 为 `www` 加 CNAME 指向 `cpf-blog.<子域>.workers.dev`
 - [ ] 绑定自定义域名（`cpfbutoutu.cn` + `www`）并等待 HTTPS 证书
 - [x] 正式域名已写入 `site.url`：https://cpfbutoutu.cn（canonical/RSS/sitemap 已验证）
 - [ ] 线上验收：首页 / 文章 / 搜索 / RSS / 评论

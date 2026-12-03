@@ -119,18 +119,29 @@ Giscus 把评论存进 GitHub Discussions，不需要服务器和数据库。前
 
 未配置时文章底部不显示评论区（开发模式会给出提示）。
 
-## 部署到 Cloudflare Pages
+## 部署到 Cloudflare
 
-1. 把仓库推到 GitHub。
-2. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git，选择仓库。
-3. 构建设置：
-   - Framework preset：`Astro`
+站点是纯静态产物，`wrangler.jsonc` 已把 `dist` 声明为静态资源目录，不需要 SSR 适配器。
+
+### 方式 A：Workers 静态资源（当前采用）
+
+1. Cloudflare Dashboard → Workers & Pages → Create application → Workers → Connect to Git，选择 `CpfGo/cpf-blog`。
+2. 构建配置：
    - Build command：`npm run build`
-   - Build output directory：`dist`
-   - 环境变量：`NODE_VERSION=22.23.4`（package.json 要求 ≥22.23.4；不要设置 `NODE_ENV=production`，否则 devDependencies 不安装，`astro check` 与 pagefind 会失败）
-4. 首次构建完成后，可通过 `项目名.pages.dev` 访问。
-5. 绑定自定义域名：Pages 项目 → Custom domains → 添加域名；域名 NS 托管到 Cloudflare 后会自动签发 HTTPS 证书。
-6. 确认 `astro-paper.config.ts` 的 `site.url` 为正式域名（当前已是 `https://cpfbutoutu.cn`），推送后 canonical、sitemap、RSS 中的链接会使用该域名。
+   - Deploy command：`npx wrangler deploy`
+   - 环境变量：`NODE_VERSION=22.23.4`（不要设置 `NODE_ENV=production`，否则 devDependencies 不安装）
+3. 构建成功后访问 `cpf-blog.<你的 workers.dev 子域>.workers.dev`。
+4. 绑定域名：Worker → Settings → Domains & Routes → Add custom domain，添加 `cpfbutoutu.cn` 与 `www.cpfbutoutu.cn`。
+
+> 关键：仓库根目录的 `wrangler.jsonc` 声明了 `assets.directory: ./dist`。缺少它时 `wrangler deploy` 会误判为 SSR 项目，自动执行 `astro add cloudflare` 并因 sharp 打包失败。
+
+### 方式 B：Pages
+
+1. Workers & Pages → Create → Pages → Connect to Git，选择仓库。
+2. Build command `npm run build`，Build output directory `dist`，环境变量 `NODE_VERSION=22.23.4`。
+3. 构建后访问 `<项目名>.pages.dev`，在 Custom domains 添加域名。
+
+两种方式都需要先把 `cpfbutoutu.cn` 的 NS 托管到 Cloudflare，HTTPS 会随后自动签发。`site.url` 当前已是 `https://cpfbutoutu.cn`，推送后 canonical、sitemap、RSS 会使用该域名。
 
 ## 说明
 

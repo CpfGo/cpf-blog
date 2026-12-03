@@ -36,3 +36,6 @@ compose.override.yaml
 .env.local
 .env.*.local
 .dev.vars
+
+# wrangler
+.wrangler/
