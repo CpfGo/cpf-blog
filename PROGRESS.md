@@ -16,9 +16,9 @@
 | --- | --- | --- |
 | 0 | 仓库初始化 | ✅ 已完成 |
 | 1 | 脚手架与依赖 | ✅ 已完成 |
-| 2 | 品牌与中文适配 | ✅ 已完成（站点名、作者为占位值，可随时改） |
+| 2 | 品牌与中文适配 | ✅ 已完成 |
 | 3 | 内容与页面结构 | ✅ 已完成 |
-| 4 | 功能补齐与验收 | 🟡 进行中（仅剩 Giscus 参数） |
+| 4 | 功能补齐与验收 | 🟡 进行中（评论已配置，待上线实测） |
 | 5 | 部署 Cloudflare Pages + 域名 | 🟡 进行中（代码已推送，待 Cloudflare 连接） |
 | 6 | 写作流程与维护文档 | ✅ 已完成（见 README.md） |
 
@@ -71,16 +71,17 @@
 - [x] 移动端 390px 模拟实测：正文宽 358px，无横向溢出
 - [ ] Lighthouse 评分（上线后可选复查）
 
-## 阶段 5：部署 Cloudflare Pages ⬜
+## 阶段 5：部署 Cloudflare Pages 🟡
 
 - [x] 推送到 GitHub 仓库：https://github.com/CpfGo/cpf-blog
 - [ ] Cloudflare Pages 连接仓库
   - Framework preset：`Astro`
   - Build command：`npm run build`
   - Output directory：`dist`
-  - 环境变量：`NODE_VERSION=22`
-- [ ] 绑定自定义域名并等待 HTTPS 证书
-- [ ] 把正式域名写入 `astro-paper.config.ts` 的 `site.url`，重新部署
+  - 环境变量：`NODE_VERSION=22.23.4`（固定到 engines 下限）
+- [ ] 把 `cpfbutoutu.cn` 的 NS 从 DNSPod 改为 Cloudflare（推荐），或在 DNSPod 为 `www` 加 CNAME 指向 `<项目名>.pages.dev`
+- [ ] 绑定自定义域名（`cpfbutoutu.cn` + `www`）并等待 HTTPS 证书
+- [x] 正式域名已写入 `site.url`：https://cpfbutoutu.cn（canonical/RSS/sitemap 已验证）
 - [ ] 线上验收：首页 / 文章 / 搜索 / RSS / 评论
 
 ## 阶段 6：写作流程与维护 ✅
@@ -95,8 +96,8 @@
 1. **博客真实信息**：标题、署名、邮箱、GitHub（CpfGo）、域名均已配置
 2. **GitHub 仓库**：`CpfGo/cpf-blog` 已创建、public、已开启 Discussions，代码已推送
 3. **Cloudflare 账号**：已确认绑定 GitHub（CpfGo / 1016417753@qq.com），Pages 免费计划即可
-4. **域名**：购买后 NS 托管到 Cloudflare
-5. **Giscus 参数**：在 https://giscus.app 生成 `repo` / `repoId` / `category` / `categoryId`
+4. **域名**：`cpfbutoutu.cn` 已注册，当前 NS 为 DNSPod（oleander/bernie.dnspod.net），绑定 Cloudflare Pages 前需迁移 NS 或改用 CNAME 接入
+5. **Giscus 参数**：已填入 `CpfGo/cpf-blog` 的 `Announcements` 分类，评论区可正常加载
 
 ## 继续开发时的入口
 

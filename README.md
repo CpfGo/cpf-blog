@@ -13,7 +13,7 @@
 
 ## 本地开发
 
-需要 Node.js 22 或更高版本。
+需要 Node.js 22.23.4 或更高版本。
 
 ```bash
 npm install
@@ -63,7 +63,7 @@ tags:
 
 3. `npm run dev` 本地预览，确认无误后提交并推送，Cloudflare Pages 会自动发布。
 
-文章文件支持放在子目录中（URL 会带上目录名），以 `_` 开头的文件/目录会被忽略，适合存放草稿或素材。
+文章文件支持放在子目录中（URL 会带上目录名）。以 `_` 开头的**文件**会被构建忽略（目录不会），适合存放模板；草稿请用 frontmatter 里的 `draft: true`，否则仍会被发布。
 
 ### 图片
 
@@ -79,7 +79,7 @@ tags:
 - [x] `site.title` / `site.author` 已设置（`site.profile` 头像可后续补）
 - [x] `socials` 已填入 GitHub（CpfGo）与邮箱
 - [x] `public/default-og.jpg` 已按站点信息生成
-- [ ] `public/favicon.svg` 换成自己的图标
+- [x] `public/favicon.svg` 已换成自定义图标
 - [x] `comments.giscus` 已填入参数（见下），已随构建输出
 
 ## 开启评论（Giscus）
@@ -127,10 +127,10 @@ Giscus 把评论存进 GitHub Discussions，不需要服务器和数据库。前
    - Framework preset：`Astro`
    - Build command：`npm run build`
    - Build output directory：`dist`
-   - 环境变量：`NODE_VERSION=22`
+   - 环境变量：`NODE_VERSION=22.23.4`（package.json 要求 ≥22.23.4；不要设置 `NODE_ENV=production`，否则 devDependencies 不安装，`astro check` 与 pagefind 会失败）
 4. 首次构建完成后，可通过 `项目名.pages.dev` 访问。
 5. 绑定自定义域名：Pages 项目 → Custom domains → 添加域名；域名 NS 托管到 Cloudflare 后会自动签发 HTTPS 证书。
-6. 把正式域名写回 `astro-paper.config.ts` 的 `site.url` 并推送，重新构建后 canonical、sitemap、RSS 中的链接才会正确。
+6. 确认 `astro-paper.config.ts` 的 `site.url` 为正式域名（当前已是 `https://cpfbutoutu.cn`），推送后 canonical、sitemap、RSS 中的链接会使用该域名。
 
 ## 说明
 
