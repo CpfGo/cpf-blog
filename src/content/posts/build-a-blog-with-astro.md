@@ -37,9 +37,9 @@ tags:
 ```ts
 export default defineAstroPaperConfig({
   site: {
-    url: "https://blog.example.com",
-    title: "CPF 的博客",
-    author: "CPF",
+    url: "https://cpfbutoutu.cn",
+    title: "cpfbutoutu的博客",
+    author: "cpfbutoutu",
     lang: "zh",
     timezone: "Asia/Shanghai",
   },

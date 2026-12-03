@@ -3,10 +3,10 @@ import { defineAstroPaperConfig } from "./src/types/config";
 export default defineAstroPaperConfig({
   site: {
     // 部署后改成你的正式域名（Cloudflare Pages 自定义域名或 *.pages.dev）
-    url: "https://blog.example.com",
-    title: "CPF 的博客",
+    url: "https://cpfbutoutu.cn",
+    title: "cpfbutoutu的博客",
     description: "记录技术、阅读与生活的个人空间。",
-    author: "CPF",
+    author: "cpfbutoutu",
     profile: "",
     ogImage: "default-og.jpg",
     lang: "zh",
@@ -41,7 +41,13 @@ export default defineAstroPaperConfig({
       lang: "zh-CN",
     },
   },
-  socials: [],
+  socials: [
+    {
+      name: "mail",
+      url: "mailto:1016417753@qq.com",
+      linkTitle: "发邮件给 cpfbutoutu",
+    },
+  ],
   shareLinks: [
     { name: "x", url: "https://x.com/intent/post?url=" },
     { name: "telegram", url: "https://t.me/share/url?url=" },

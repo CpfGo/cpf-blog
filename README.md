@@ -1,4 +1,4 @@
-# CPF 的博客
+# cpfbutoutu的博客
 
 个人博客，基于 [Astro](https://astro.build/) 与 [AstroPaper](https://github.com/satnaing/astro-paper) 主题，部署在 [Cloudflare Pages](https://pages.cloudflare.com/)。
 
@@ -75,10 +75,10 @@ tags:
 
 ## 个性化清单
 
-- [ ] `astro-paper.config.ts` → `site.url` 改成正式域名
-- [ ] `site.title` / `site.description` / `site.author` / `site.profile`
-- [ ] `socials` 填入 GitHub、邮箱等（图标名对应 `src/assets/icons/socials/` 下的文件名）
-- [ ] `public/default-og.jpg` 换成自己的分享图（改文案后建议重新生成）
+- [x] `astro-paper.config.ts` → `site.url` 已设为 https://cpfbutoutu.cn
+- [x] `site.title` / `site.author` 已设置（`site.profile` 头像可后续补）
+- [x] `socials` 已填入邮箱（GitHub 待补有效用户名）
+- [x] `public/default-og.jpg` 已按站点信息生成
 - [ ] `public/favicon.svg` 换成自己的图标
 - [ ] 在 `comments.giscus` 填入 Giscus 参数（见下）
 
