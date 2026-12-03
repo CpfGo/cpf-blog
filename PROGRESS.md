@@ -19,7 +19,7 @@
 | 2 | 品牌与中文适配 | ✅ 已完成 |
 | 3 | 内容与页面结构 | ✅ 已完成 |
 | 4 | 功能补齐与验收 | 🟡 进行中（评论已配置，待上线实测） |
-| 5 | 部署 Cloudflare（Workers 静态资源）+ 域名 | 🟡 进行中（Worker 已创建，修复部署配置后重试） |
+| 5 | 部署 Cloudflare（Workers 静态资源）+ 域名 | ✅ 已完成 |
 | 6 | 写作流程与维护文档 | ✅ 已完成（见 README.md） |
 
 ---
@@ -72,21 +72,21 @@
 - [x] 移动端 390px 模拟实测：正文宽 358px，无横向溢出
 - [ ] Lighthouse 评分（上线后可选复查）
 
-## 阶段 5：部署 Cloudflare（Workers 静态资源）🟡
+## 阶段 5：部署 Cloudflare（Workers 静态资源）✅
 
 - [x] 推送到 GitHub 仓库：https://github.com/CpfGo/cpf-blog
 - [x] 在 Cloudflare 创建 Worker 项目 `cpf-blog` 并连接 GitHub 仓库
 - [x] 添加 `wrangler.jsonc`，声明 `assets.directory: ./dist`（静态资源模式）
 - [x] 首次部署失败已定位并修复：缺少 wrangler 配置时自动执行 `astro add cloudflare`，SSR 打包 sharp 失败；补 `wrangler.jsonc` 后重试成功
 - [x] 部署成功：https://cpf-blog.1016417753.workers.dev（105 个文件；首页/文章/RSS/sitemap/搜索资源/404 线上验证通过）
-- [ ] Cloudflare 构建配置确认
+- [x] Cloudflare 构建配置确认
   - Build command：`npm run build`
   - Deploy command：`npx wrangler deploy`
   - 环境变量：`NODE_VERSION=22.23.4`（不要设 `NODE_ENV=production`）
-- [ ] 把 `cpfbutoutu.cn` 的 NS 从 DNSPod 改为 Cloudflare（推荐），或在 DNSPod 为 `www` 加 CNAME 指向 `cpf-blog.<子域>.workers.dev`
-- [ ] 绑定自定义域名（`cpfbutoutu.cn` + `www`）并等待 HTTPS 证书
+- [x] `cpfbutoutu.cn` 的 NS 已从 DNSPod 改为 Cloudflare（art/raegan.ns.cloudflare.com），域名 Active
+- [x] 绑定自定义域名 `cpfbutoutu.cn` + `www.cpfbutoutu.cn`；Workers 自动管理 AAAA `100::` 占位记录，Google Trust Services 证书已签发（至 2027-03-03）
 - [x] 正式域名已写入 `site.url`：https://cpfbutoutu.cn（canonical/RSS/sitemap 已验证）
-- [ ] 线上验收：首页 / 文章 / 搜索 / RSS / 评论
+- [x] 线上验收通过：`https://cpfbutoutu.cn` 首页 200、`www` 200、RSS 200、sitemap 200、Pagefind 资源 200、404 自定义页正常
 
 ## 阶段 6：写作流程与维护 ✅
 
