@@ -77,7 +77,8 @@
 - [x] 推送到 GitHub 仓库：https://github.com/CpfGo/cpf-blog
 - [x] 在 Cloudflare 创建 Worker 项目 `cpf-blog` 并连接 GitHub 仓库
 - [x] 添加 `wrangler.jsonc`，声明 `assets.directory: ./dist`（静态资源模式）
-- [ ] 首次部署失败原因已定位：缺少 wrangler 配置时自动执行 `astro add cloudflare`，SSR 打包 sharp 失败；补配置后重试
+- [x] 首次部署失败已定位并修复：缺少 wrangler 配置时自动执行 `astro add cloudflare`，SSR 打包 sharp 失败；补 `wrangler.jsonc` 后重试成功
+- [x] 部署成功：https://cpf-blog.1016417753.workers.dev（105 个文件；首页/文章/RSS/sitemap/搜索资源/404 线上验证通过）
 - [ ] Cloudflare 构建配置确认
   - Build command：`npm run build`
   - Deploy command：`npx wrangler deploy`
