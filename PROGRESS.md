@@ -19,7 +19,7 @@
 | 2 | 品牌与中文适配 | ✅ 已完成（站点名、作者为占位值，可随时改） |
 | 3 | 内容与页面结构 | ✅ 已完成 |
 | 4 | 功能补齐与验收 | 🟡 进行中（仅剩 Giscus 参数） |
-| 5 | 部署 Cloudflare Pages + 域名 | ⬜ 未开始（需用户账号与域名） |
+| 5 | 部署 Cloudflare Pages + 域名 | 🟡 进行中（代码已推送，待 Cloudflare 连接） |
 | 6 | 写作流程与维护文档 | ✅ 已完成（见 README.md） |
 
 ---
@@ -73,7 +73,7 @@
 
 ## 阶段 5：部署 Cloudflare Pages ⬜
 
-- [ ] 推送到 GitHub 仓库
+- [x] 推送到 GitHub 仓库：https://github.com/CpfGo/cpf-blog
 - [ ] Cloudflare Pages 连接仓库
   - Framework preset：`Astro`
   - Build command：`npm run build`
@@ -93,7 +93,7 @@
 ## 需要用户提供 / 操作
 
 1. **博客真实信息**：标题、署名、邮箱、GitHub（CpfGo）、域名均已配置
-2. **GitHub 仓库**：在 CpfGo 账号下新建 public 仓库 `cpf-blog`（尚未创建），用于代码托管 + Giscus 评论（需开启 Discussions）
+2. **GitHub 仓库**：`CpfGo/cpf-blog` 已创建、public、已开启 Discussions，代码已推送
 3. **Cloudflare 账号**：已确认绑定 GitHub（CpfGo / 1016417753@qq.com），Pages 免费计划即可
 4. **域名**：购买后 NS 托管到 Cloudflare
 5. **Giscus 参数**：在 https://giscus.app 生成 `repo` / `repoId` / `category` / `categoryId`
