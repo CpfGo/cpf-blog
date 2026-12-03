@@ -36,6 +36,7 @@
 - [x] 以 AstroPaper v7.2.1 为模板初始化到当前目录
 - [x] `npm install` 完成（Node 24 / npm 11）
 - [x] `npm run build` 通过，生成 14 个静态页面
+- [x] 干净克隆验证通过：`npm ci` + `npm run build`，`astro check` 0 错误、0 警告，产物齐全
 
 ## 阶段 2：品牌与中文适配 ✅
 
@@ -67,7 +68,7 @@
 - [x] RSS / sitemap / robots / canonical / OG meta
 - [x] 暗色模式、代码高亮、复制按钮、图片灯箱、阅读进度、返回顶部
 - [x] 中文搜索实测通过：关键词「博客」返回 2 条结果
-- [x] Giscus 参数已填入（仓库 CpfGo/cpf-blog），待上线后实测发评论
+- [x] Giscus 参数已填入（仓库 CpfGo/cpf-blog），本地已渲染出正确的评论 iframe，待上线后实测发评论
 - [x] 移动端 390px 模拟实测：正文宽 358px，无横向溢出
 - [ ] Lighthouse 评分（上线后可选复查）
 
