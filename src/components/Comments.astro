@@ -1,0 +1,81 @@
+---
+import config from "@/config";
+
+const { giscus } = config.comments;
+
+const configured = Boolean(
+  giscus?.repo && giscus.repoId && giscus.category && giscus.categoryId
+);
+---
+
+{
+  configured && giscus ? (
+    <section class="mt-10" aria-labelledby="comments-heading">
+      <h2 id="comments-heading" class="mb-4 text-xl font-semibold">
+        评论
+      </h2>
+      <div class="giscus" />
+      <script
+        src="https://giscus.app/client.js"
+        data-repo={giscus.repo}
+        data-repo-id={giscus.repoId}
+        data-category={giscus.category}
+        data-category-id={giscus.categoryId}
+        data-mapping={giscus.mapping ?? "pathname"}
+        data-strict={giscus.strict ? "1" : "0"}
+        data-reactions-enabled={giscus.reactionsEnabled === false ? "0" : "1"}
+        data-emit-metadata="0"
+        data-input-position={giscus.inputPosition ?? "bottom"}
+        data-theme="preferred_color_scheme"
+        data-lang={giscus.lang ?? "zh-CN"}
+        crossorigin="anonymous"
+        async
+        data-astro-rerun></script>
+    </section>
+  ) : (
+    import.meta.env.DEV && (
+      <p class="bg-muted/60 mt-10 rounded p-4 text-sm">
+        评论区尚未配置：在 <code>astro-paper.config.ts</code> 的
+        <code>comments.giscus</code> 中填入 https://giscus.app 生成的四个参数即可开启（步骤见
+        README）。
+      </p>
+    )
+  )
+}
+
+<script>
+  // 让 Giscus 评论框跟随站点明暗主题切换。
+  const GISCUS_ORIGIN = "https://giscus.app";
+
+  function syncGiscusTheme() {
+    const iframe = document.querySelector<HTMLIFrameElement>(
+      "iframe.giscus-frame"
+    );
+    if (!iframe?.contentWindow) return;
+    const theme =
+      document.documentElement.getAttribute("data-theme") === "dark"
+        ? "dark"
+        : "light";
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme } } },
+      GISCUS_ORIGIN
+    );
+  }
+
+  if (!(window as unknown as { __giscusThemeBound?: boolean }).__giscusThemeBound) {
+    (window as unknown as { __giscusThemeBound?: boolean }).__giscusThemeBound =
+      true;
+
+    window.addEventListener("message", event => {
+      if (event.origin !== GISCUS_ORIGIN) return;
+      syncGiscusTheme();
+    });
+
+    new MutationObserver(syncGiscusTheme).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    window.addEventListener("load", syncGiscusTheme);
+  }
+</script>
