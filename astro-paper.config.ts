@@ -31,10 +31,10 @@ export default defineAstroPaperConfig({
   comments: {
     // 在 https://giscus.app 填好仓库后，把生成的 4 个值复制到这里即可开启评论。
     giscus: {
-      repo: "",
-      repoId: "",
-      category: "",
-      categoryId: "",
+      repo: "CpfGo/cpf-blog",
+      repoId: "R_kgDOWFIk5Q",
+      category: "Announcements",
+      categoryId: "DIC_kwDOWFIk5c4DMjI-",
       mapping: "pathname",
       reactionsEnabled: true,
       inputPosition: "bottom",

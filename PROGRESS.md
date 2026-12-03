@@ -67,7 +67,7 @@
 - [x] RSS / sitemap / robots / canonical / OG meta
 - [x] 暗色模式、代码高亮、复制按钮、图片灯箱、阅读进度、返回顶部
 - [x] 中文搜索实测通过：关键词「博客」返回 2 条结果
-- [ ] Giscus 需用户提供 GitHub 仓库并在 giscus.app 获取 4 个参数
+- [x] Giscus 参数已填入（仓库 CpfGo/cpf-blog），待上线后实测发评论
 - [x] 移动端 390px 模拟实测：正文宽 358px，无横向溢出
 - [ ] Lighthouse 评分（上线后可选复查）
 

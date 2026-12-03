@@ -80,7 +80,7 @@ tags:
 - [x] `socials` 已填入 GitHub（CpfGo）与邮箱
 - [x] `public/default-og.jpg` 已按站点信息生成
 - [ ] `public/favicon.svg` 换成自己的图标
-- [ ] 在 `comments.giscus` 填入 Giscus 参数（见下）
+- [x] `comments.giscus` 已填入参数（见下），已随构建输出
 
 ## 开启评论（Giscus）
 
