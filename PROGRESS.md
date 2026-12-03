@@ -47,7 +47,7 @@
 - [x] 中文排版：行高 1.85、段间距、标题换行
 - [x] 自定义 favicon 与默认社交分享图 `public/default-og.jpg`
 - [x] 关闭动态 OG 图（内置 satori 无中文字体，中文标题会空白）
-- [x] 站点名「cpfbutoutu的博客」、署名「cpfbutoutu」、邮箱、域名 cpfbutoutu.cn 已配置（GitHub 链接待补有效用户名）
+- [x] 站点名「cpfbutoutu的博客」、署名「cpfbutoutu」、邮箱、GitHub（CpfGo）、域名 cpfbutoutu.cn 已配置
 
 ## 阶段 3：内容与页面结构 ✅
 
@@ -92,9 +92,9 @@
 
 ## 需要用户提供 / 操作
 
-1. **博客真实信息**：标题、署名、邮箱、域名已配置；仍缺 **GitHub 用户名**（此前提供的 `1016417753@qq.com` 不是有效用户名）
-2. **GitHub 仓库**：用于存放代码 + Giscus 评论（仓库需 public 并开启 Discussions）
-3. **Cloudflare 账号**：Pages 免费计划即可
+1. **博客真实信息**：标题、署名、邮箱、GitHub（CpfGo）、域名均已配置
+2. **GitHub 仓库**：在 CpfGo 账号下新建 public 仓库 `cpf-blog`（尚未创建），用于代码托管 + Giscus 评论（需开启 Discussions）
+3. **Cloudflare 账号**：已确认绑定 GitHub（CpfGo / 1016417753@qq.com），Pages 免费计划即可
 4. **域名**：购买后 NS 托管到 Cloudflare
 5. **Giscus 参数**：在 https://giscus.app 生成 `repo` / `repoId` / `category` / `categoryId`
 

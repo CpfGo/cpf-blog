@@ -43,6 +43,11 @@ export default defineAstroPaperConfig({
   },
   socials: [
     {
+      name: "github",
+      url: "https://github.com/CpfGo",
+      linkTitle: "GitHub @CpfGo",
+    },
+    {
       name: "mail",
       url: "mailto:1016417753@qq.com",
       linkTitle: "发邮件给 cpfbutoutu",

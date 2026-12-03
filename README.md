@@ -77,30 +77,45 @@ tags:
 
 - [x] `astro-paper.config.ts` → `site.url` 已设为 https://cpfbutoutu.cn
 - [x] `site.title` / `site.author` 已设置（`site.profile` 头像可后续补）
-- [x] `socials` 已填入邮箱（GitHub 待补有效用户名）
+- [x] `socials` 已填入 GitHub（CpfGo）与邮箱
 - [x] `public/default-og.jpg` 已按站点信息生成
 - [ ] `public/favicon.svg` 换成自己的图标
 - [ ] 在 `comments.giscus` 填入 Giscus 参数（见下）
 
 ## 开启评论（Giscus）
 
-1. 把博客仓库设为 **public**，并在仓库 Settings → General → Features 中开启 **Discussions**。
-2. 在仓库安装 [Giscus App](https://github.com/apps/giscus)。
-3. 打开 [giscus.app](https://giscus.app)，填入仓库地址，选择 Discussion 分类（推荐新建 `Announcements` 类型），界面语言选中文。
-4. 把页面生成的 `data-repo`、`data-repo-id`、`data-category`、`data-category-id` 四个值填到 `astro-paper.config.ts` 的 `comments.giscus`：
+Giscus 把评论存进 GitHub Discussions，不需要服务器和数据库。前置条件：代码已推送到 GitHub 的 **public** 仓库。
 
-```ts
-comments: {
-  giscus: {
-    repo: "你的用户名/仓库名",
-    repoId: "R_xxx",
-    category: "Announcements",
-    categoryId: "DIC_xxx",
-    mapping: "pathname",
-    lang: "zh-CN",
-  },
-},
-```
+1. **创建仓库**：在 GitHub 新建 public 仓库（例如 `cpf-blog`，不要勾选 Initialize with README），然后本地执行：
+   ```bash
+   git remote add origin https://github.com/CpfGo/cpf-blog.git
+   git push -u origin main
+   ```
+2. **开启 Discussions**：仓库 → Settings → General → Features → 勾选 **Discussions**（开启后会自动生成 `Announcements` 分类）。
+3. **安装 Giscus App**：打开 <https://github.com/apps/giscus> → Install → Only select repositories → 选择 `cpf-blog`。
+4. **生成参数**：打开 <https://giscus.app/zh-CN>
+   - 仓库：填 `CpfGo/cpf-blog`（填完按回车或点空白处，显示 ✓ 表示校验通过）
+   - Discussion 映射：`pathname`
+   - Discussion 分类：`Announcements`
+   - 特性：勾选 reactions，输入框放在底部
+   - 主题：默认即可（本站会自动跟随明暗模式）
+   - 复制生成的 `data-repo`、`data-repo-id`、`data-category`、`data-category-id`
+5. **填入配置** `astro-paper.config.ts`：
+   ```ts
+   comments: {
+     giscus: {
+       repo: "CpfGo/cpf-blog",
+       repoId: "R_xxx",
+       category: "Announcements",
+       categoryId: "DIC_xxx",
+       mapping: "pathname",
+       reactionsEnabled: true,
+       inputPosition: "bottom",
+       lang: "zh-CN",
+     },
+   },
+   ```
+6. 重新构建并推送。评论区按文章路径创建 discussion，建议部署到正式域名后再测试；localhost 下的路径与线上不同。
 
 未配置时文章底部不显示评论区（开发模式会给出提示）。
 

@@ -23,6 +23,7 @@ description: "关于我，以及这个博客。"
 
 - RSS：`/rss.xml`
 - 邮箱：1016417753@qq.com
-- GitHub / 其他社交链接：见页脚（在 `astro-paper.config.ts` 中配置）
+- GitHub：https://github.com/CpfGo
+- 其他社交链接：见页脚（在 `astro-paper.config.ts` 中配置）
 
 如果某篇文章对你有帮助，或者你有不同意见，欢迎在文章下方留言。
